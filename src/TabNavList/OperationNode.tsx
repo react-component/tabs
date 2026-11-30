@@ -57,7 +57,12 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
   const [open, setOpen] = useState(false);
   const [selectedKey, setSelectedKey] = useState<string>(null);
 
-  const { icon: moreIcon = 'More', popupRender, open: moreOpen, onOpenChange: moreOnOpenChange } = moreProps;
+  const {
+    icon: moreIcon = 'More',
+    popupRender,
+    open: moreOpen,
+    onOpenChange: moreOnOpenChange,
+  } = moreProps;
   const mergedOpen = moreOpen ?? open;
   const onMergedOpenChange = (nextOpen: boolean) => {
     moreOnOpenChange?.(nextOpen);
