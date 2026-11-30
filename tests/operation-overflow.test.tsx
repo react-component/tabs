@@ -62,4 +62,22 @@ describe('Tabs.Operation-Overflow', () => {
 
     jest.useRealTimers();
   });
+
+  it('should sync aria-expanded with controlled more.open', () => {
+    jest.useFakeTimers();
+    const { container } = render(getTabs({ more: { open: true } }));
+
+    triggerResize(container);
+    act(() => {
+      jest.runAllTimers();
+    });
+
+    expect(container.querySelector('.rc-tabs-nav-more')).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+
+    jest.useRealTimers();
+  });
+
 });

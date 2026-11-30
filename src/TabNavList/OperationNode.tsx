@@ -57,7 +57,19 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
   const [open, setOpen] = useState(false);
   const [selectedKey, setSelectedKey] = useState<string>(null);
 
-  const { icon: moreIcon = 'More', popupRender } = moreProps;
+  const {
+    icon: moreIcon = 'More',
+    popupRender,
+    open: moreOpen,
+    onOpenChange: moreOnOpenChange,
+  } = moreProps;
+  const mergedOpen = moreOpen ?? open;
+  const onMergedOpenChange = (nextOpen: boolean) => {
+    moreOnOpenChange?.(nextOpen);
+    if (moreOpen === undefined) {
+      setOpen(nextOpen);
+    }
+  };
 
   const popupId = `${id}-more-popup`;
   const dropdownPrefix = `${prefixCls}-dropdown`;
@@ -75,7 +87,7 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
     <Menu
       onClick={({ key, domEvent }) => {
         onTabClick(key, domEvent);
-        setOpen(false);
+        onMergedOpenChange(false);
       }}
       prefixCls={`${dropdownPrefix}-menu`}
       id={popupId}
@@ -126,7 +138,7 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
   const overlay = popupRender
     ? popupRender(menu, {
         restTabs: tabs,
-        onClose: () => setOpen(false),
+        onClose: () => onMergedOpenChange(false),
       })
     : menu;
 
@@ -148,9 +160,9 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
   function onKeyDown(e: React.KeyboardEvent) {
     const { which } = e;
 
-    if (!open) {
+    if (!mergedOpen) {
       if ([KeyCode.DOWN, KeyCode.SPACE, KeyCode.ENTER].includes(which)) {
-        setOpen(true);
+        onMergedOpenChange(true);
         e.preventDefault();
       }
       return;
@@ -166,7 +178,7 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
         e.preventDefault();
         break;
       case KeyCode.ESC:
-        setOpen(false);
+        onMergedOpenChange(false);
         break;
       case KeyCode.SPACE:
       case KeyCode.ENTER:
@@ -187,10 +199,10 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
   }, [selectedItemId, selectedKey]);
 
   useEffect(() => {
-    if (!open) {
+    if (!mergedOpen) {
       setSelectedKey(null);
     }
-  }, [open]);
+  }, [mergedOpen]);
 
   // ========================= Render =========================
   const moreStyle: React.CSSProperties = {
@@ -208,14 +220,14 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
     <Dropdown
       prefixCls={dropdownPrefix}
       overlay={overlay}
-      open={tabs.length ? open : false}
-      onOpenChange={setOpen}
       overlayClassName={overlayClassName}
       overlayStyle={popupStyle}
       mouseEnterDelay={0.1}
       mouseLeaveDelay={0.1}
       getPopupContainer={getPopupContainer}
       {...moreProps}
+      open={tabs.length ? mergedOpen : false}
+      onOpenChange={onMergedOpenChange}
     >
       <button
         type="button"
@@ -224,7 +236,7 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
         aria-haspopup="listbox"
         aria-controls={popupId}
         id={`${id}-more`}
-        aria-expanded={open}
+        aria-expanded={mergedOpen}
         onKeyDown={onKeyDown}
       >
         {moreIcon}
