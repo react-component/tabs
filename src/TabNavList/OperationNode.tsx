@@ -1,4 +1,4 @@
-﻿import { clsx } from 'clsx';
+import { clsx } from 'clsx';
 import Dropdown from '@rc-component/dropdown';
 import Menu, { MenuItem } from '@rc-component/menu';
 import { isReactRenderable, KeyCode } from '@rc-component/util';
@@ -254,4 +254,3 @@ export default React.memo(
     // We'd better remove syntactic sugar in `rc-menu` since this has perf issue
     next.tabMoving,
 );
-
