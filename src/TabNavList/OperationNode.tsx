@@ -218,16 +218,16 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
 
   const moreNode: React.ReactNode = mobile ? null : (
     <Dropdown
-      {...moreProps}
       prefixCls={dropdownPrefix}
       overlay={overlay}
-      open={tabs.length ? mergedOpen : false}
-      onOpenChange={onMergedOpenChange}
       overlayClassName={overlayClassName}
       overlayStyle={popupStyle}
       mouseEnterDelay={0.1}
       mouseLeaveDelay={0.1}
       getPopupContainer={getPopupContainer}
+      {...moreProps}
+      open={tabs.length ? mergedOpen : false}
+      onOpenChange={onMergedOpenChange}
     >
       <button
         type="button"
