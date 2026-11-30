@@ -1,4 +1,4 @@
-﻿/* eslint-disable @typescript-eslint/no-invalid-this */
+/* eslint-disable @typescript-eslint/no-invalid-this */
 import { render } from '@testing-library/react';
 import { spyElementPrototypes } from '@rc-component/util';
 import { act } from 'react-dom/test-utils';
@@ -81,4 +81,3 @@ describe('Tabs.Operation-Overflow', () => {
   });
 
 });
-
