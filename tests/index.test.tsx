@@ -649,6 +649,25 @@ describe('Tabs.Basic', () => {
     render(<Tabs items={[{ key: '"key"', label: 'test' }]} />);
   });
 
+  it('key contains backslash or newline should not crash and still measures tab size', async () => {
+    const items = [
+      { key: 'C:\\Users\\app\\index.ts', label: 'path' },
+      { key: 'trailing\\', label: 'trailing' },
+      { key: 'line1\nline2', label: 'newline' },
+    ];
+    const { container, rerender } = render(<Tabs activeKey={items[0].key} items={items} />);
+    await waitFakeTimer();
+    expect(container.querySelector('.rc-tabs-ink-bar')).toHaveStyle({ width: '20px' });
+
+    rerender(<Tabs activeKey={items[1].key} items={items} />);
+    await waitFakeTimer();
+    expect(container.querySelector('.rc-tabs-ink-bar')).toHaveStyle({ width: '20px' });
+
+    rerender(<Tabs activeKey={items[2].key} items={items} />);
+    await waitFakeTimer();
+    expect(container.querySelector('.rc-tabs-ink-bar')).toHaveStyle({ width: '20px' });
+  });
+
   it('key could be number', () => {
     render(<Tabs items={[{ key: 1 as any, label: 'test' }]} />);
   });

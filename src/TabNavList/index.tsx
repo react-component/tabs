@@ -510,10 +510,16 @@ const TabNavList = React.forwardRef<HTMLDivElement, TabNavListProps>((props, ref
       const newSizes: TabSizeMap = new Map();
       const listRect = tabListRef.current?.getBoundingClientRect();
 
+      const tabNodeMap = new Map<string, HTMLElement>();
+      tabListRef.current?.querySelectorAll<HTMLElement>('[data-node-key]').forEach(node => {
+        const nodeKey = node.getAttribute('data-node-key');
+        if (nodeKey !== null && !tabNodeMap.has(nodeKey)) {
+          tabNodeMap.set(nodeKey, node);
+        }
+      });
+
       tabs.forEach(({ key }) => {
-        const btnNode = tabListRef.current?.querySelector<HTMLElement>(
-          `[data-node-key="${genDataNodeKey(key)}"]`,
-        );
+        const btnNode = tabNodeMap.get(genDataNodeKey(key));
         if (btnNode) {
           const [width, height, left, top] = getTabSize(btnNode, listRect);
           newSizes.set(key, { width, height, left, top });
