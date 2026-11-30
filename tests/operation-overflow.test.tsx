@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-invalid-this */
+﻿/* eslint-disable @typescript-eslint/no-invalid-this */
 import { render } from '@testing-library/react';
 import { spyElementPrototypes } from '@rc-component/util';
 import { act } from 'react-dom/test-utils';
@@ -62,4 +62,23 @@ describe('Tabs.Operation-Overflow', () => {
 
     jest.useRealTimers();
   });
+
+  it('should sync aria-expanded with controlled more.open', () => {
+    jest.useFakeTimers();
+    const { container } = render(getTabs({ more: { open: true } }));
+
+    triggerResize(container);
+    act(() => {
+      jest.runAllTimers();
+    });
+
+    expect(container.querySelector('.rc-tabs-nav-more')).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+
+    jest.useRealTimers();
+  });
+
 });
+
