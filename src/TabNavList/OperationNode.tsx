@@ -1,4 +1,4 @@
-import { clsx } from 'clsx';
+﻿import { clsx } from 'clsx';
 import Dropdown from '@rc-component/dropdown';
 import Menu, { MenuItem } from '@rc-component/menu';
 import { isReactRenderable, KeyCode } from '@rc-component/util';
@@ -57,7 +57,14 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
   const [open, setOpen] = useState(false);
   const [selectedKey, setSelectedKey] = useState<string>(null);
 
-  const { icon: moreIcon = 'More', popupRender } = moreProps;
+  const { icon: moreIcon = 'More', popupRender, open: moreOpen, onOpenChange: moreOnOpenChange } = moreProps;
+  const mergedOpen = moreOpen ?? open;
+  const onMergedOpenChange = (nextOpen: boolean) => {
+    moreOnOpenChange?.(nextOpen);
+    if (moreOpen === undefined) {
+      setOpen(nextOpen);
+    }
+  };
 
   const popupId = `${id}-more-popup`;
   const dropdownPrefix = `${prefixCls}-dropdown`;
@@ -75,7 +82,7 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
     <Menu
       onClick={({ key, domEvent }) => {
         onTabClick(key, domEvent);
-        setOpen(false);
+        onMergedOpenChange(false);
       }}
       prefixCls={`${dropdownPrefix}-menu`}
       id={popupId}
@@ -126,7 +133,7 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
   const overlay = popupRender
     ? popupRender(menu, {
         restTabs: tabs,
-        onClose: () => setOpen(false),
+        onClose: () => onMergedOpenChange(false),
       })
     : menu;
 
@@ -148,9 +155,9 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
   function onKeyDown(e: React.KeyboardEvent) {
     const { which } = e;
 
-    if (!open) {
+    if (!mergedOpen) {
       if ([KeyCode.DOWN, KeyCode.SPACE, KeyCode.ENTER].includes(which)) {
-        setOpen(true);
+        onMergedOpenChange(true);
         e.preventDefault();
       }
       return;
@@ -166,7 +173,7 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
         e.preventDefault();
         break;
       case KeyCode.ESC:
-        setOpen(false);
+        onMergedOpenChange(false);
         break;
       case KeyCode.SPACE:
       case KeyCode.ENTER:
@@ -187,10 +194,10 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
   }, [selectedItemId, selectedKey]);
 
   useEffect(() => {
-    if (!open) {
+    if (!mergedOpen) {
       setSelectedKey(null);
     }
-  }, [open]);
+  }, [mergedOpen]);
 
   // ========================= Render =========================
   const moreStyle: React.CSSProperties = {
@@ -206,16 +213,16 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
 
   const moreNode: React.ReactNode = mobile ? null : (
     <Dropdown
+      {...moreProps}
       prefixCls={dropdownPrefix}
       overlay={overlay}
-      open={tabs.length ? open : false}
-      onOpenChange={setOpen}
+      open={tabs.length ? mergedOpen : false}
+      onOpenChange={onMergedOpenChange}
       overlayClassName={overlayClassName}
       overlayStyle={popupStyle}
       mouseEnterDelay={0.1}
       mouseLeaveDelay={0.1}
       getPopupContainer={getPopupContainer}
-      {...moreProps}
     >
       <button
         type="button"
@@ -224,7 +231,7 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
         aria-haspopup="listbox"
         aria-controls={popupId}
         id={`${id}-more`}
-        aria-expanded={open}
+        aria-expanded={mergedOpen}
         onKeyDown={onKeyDown}
       >
         {moreIcon}
@@ -247,3 +254,4 @@ export default React.memo(
     // We'd better remove syntactic sugar in `rc-menu` since this has perf issue
     next.tabMoving,
 );
+
