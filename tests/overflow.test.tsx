@@ -637,7 +637,7 @@ describe('Tabs.Overflow', () => {
     });
     expect(document.querySelector('.rc-tabs-dropdown')).toHaveClass('custom-popup');
     expect(document.querySelector('.rc-tabs-dropdown')).toHaveClass('classnames-popup');
-    expect(document.querySelector('.rc-tabs-dropdown')).toHaveStyle('color: red');
+    expect(document.querySelector('.rc-tabs-dropdown')).toHaveStyle('color: rgb(255, 0, 0)');
   });
 
   it('should support classnames and styles for editable remove button', () => {
@@ -663,7 +663,7 @@ describe('Tabs.Overflow', () => {
       'custom-remove',
     );
     expect(document.querySelector('.rc-tabs-dropdown-menu-item-remove')).toHaveStyle({
-      color: 'red',
+      color: 'rgb(255, 0, 0)',
     });
   });
 

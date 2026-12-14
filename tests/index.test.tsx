@@ -825,9 +825,9 @@ describe('Tabs.Basic', () => {
     expect(header).toHaveClass('custom-header');
 
     expect(indicator).toHaveStyle({ background: 'red' });
-    expect(item).toHaveStyle({ color: 'blue' });
+    expect(item).toHaveStyle({ color: 'rgb(0, 0, 255)' });
     expect(body).toHaveStyle({ background: 'green' });
-    expect(content).toHaveStyle({ color: 'purple' });
+    expect(content).toHaveStyle({ color: 'rgb(128, 0, 128)' });
     expect(header).toHaveStyle({ background: 'yellow' });
   });
 
