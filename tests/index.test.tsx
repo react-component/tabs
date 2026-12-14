@@ -280,20 +280,14 @@ describe('Tabs.Basic', () => {
 
   it('tabBarGutter should work', () => {
     const topTabs = render(getTabs({ tabBarGutter: 23 }));
-    expect(topTabs.container.querySelectorAll('.rc-tabs-tab')[0]).toHaveStyle({
-      marginInlineStart: undefined,
-    });
-    expect(topTabs.container.querySelectorAll('.rc-tabs-tab')[1]).toHaveStyle({
-      marginInlineStart: '23px',
-    });
+    const topTabNodes = topTabs.container.querySelectorAll<HTMLElement>('.rc-tabs-tab');
+    expect(topTabNodes[0].style.marginInlineStart).toBe('');
+    expect(topTabNodes[1]).toHaveStyle({ marginInlineStart: '23px' });
 
     const rightTabs = render(getTabs({ tabBarGutter: 33, tabPosition: 'right' }));
-    expect(rightTabs.container.querySelectorAll('.rc-tabs-tab')[0]).toHaveStyle({
-      marginTop: undefined,
-    });
-    expect(rightTabs.container.querySelectorAll('.rc-tabs-tab')[1]).toHaveStyle({
-      marginTop: '33px',
-    });
+    const rightTabNodes = rightTabs.container.querySelectorAll<HTMLElement>('.rc-tabs-tab');
+    expect(rightTabNodes[0].style.marginTop).toBe('');
+    expect(rightTabNodes[1]).toHaveStyle({ marginTop: '33px' });
   });
 
   describe('renderTabBar', () => {
