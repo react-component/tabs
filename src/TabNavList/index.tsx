@@ -329,7 +329,7 @@ const TabNavList = React.forwardRef<HTMLDivElement, TabNavListProps>((props, ref
   const enabledTabs = tabs.filter(tab => !tab.disabled).map(tab => tab.key);
 
   const onOffset = (offset: number) => {
-    const currentIndex = enabledTabs.indexOf(focusKey || activeKey);
+    const currentIndex = enabledTabs.indexOf(focusKey ?? activeKey);
     const len = enabledTabs.length;
     const nextIndex = (currentIndex + offset + len) % len;
     const newKey = enabledTabs[nextIndex];

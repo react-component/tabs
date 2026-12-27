@@ -70,6 +70,28 @@ describe('Tabs.Accessibility', () => {
     expect(fourthTab.parentElement).toHaveClass('rc-tabs-tab-focus');
   });
 
+  it('continues keyboard navigation from a tab with an empty string key', async () => {
+    const user = userEvent.setup();
+    const { getAllByRole } = render(
+      <Tabs
+        items={[
+          { key: 'first', label: 'First' },
+          { key: '', label: 'Middle' },
+          { key: 'last', label: 'Last' },
+        ]}
+      />,
+    );
+    const [first, middle, last] = getAllByRole('tab');
+
+    await user.tab();
+    expect(first).toHaveFocus();
+    await user.keyboard('{ArrowRight}');
+    expect(middle).toHaveFocus();
+    await user.keyboard('{ArrowRight}');
+    expect(last).toHaveFocus();
+    expect(first).toHaveAttribute('aria-selected', 'true');
+  });
+
   it('should support vertical keyboard navigation', async () => {
     const user = userEvent.setup();
     const { getByRole } = render(createTabs({ tabPosition: 'left' }));
