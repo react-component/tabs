@@ -187,10 +187,13 @@ const OperationNode = React.forwardRef<HTMLDivElement, OperationNodeProps>((prop
   }, [selectedItemId, selectedKey]);
 
   useEffect(() => {
-    if (!open) {
+    if (
+      !open ||
+      (selectedKey !== null && !tabs.some(tab => tab.key === selectedKey && !tab.disabled))
+    ) {
       setSelectedKey(null);
     }
-  }, [open]);
+  }, [open, selectedKey, tabs]);
 
   // ========================= Render =========================
   const moreStyle: React.CSSProperties = {
